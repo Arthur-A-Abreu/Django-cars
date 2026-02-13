@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+  <link rel="stylesheet" href="{% static 'cars.css' %}">
+
+  <style>
+    
+    a{
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #38bdf8;
+      text-decoration: underline;
+    }
+
+  </style>
+
+
+  <form method="GET" action="{% url 'cars_list' %}">
+    <input type="text" name="search" placeholder="Search for your car...">
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="car-grid">
+    {% if cars %}
+      {% for car in cars %}
+
+      <a href="{% url 'car_detail' car.pk %}" class="car-link">
+
+        <div class="car-card">
+          <img src="{{ car.photo.url }}" alt="{{ car.model }} - {{ car.brand }}">
+          <h2>{{ car.brand }} {{ car.model }}</h2>
+          <p>{{ car.factory_year }} - R$ {{ car.value }}</p>
+        </div>
+
+      </a>
+        
+      {% endfor %}
+    {% else %}
+      <p class="no-results">Nenhum carro encontrado.</p>
+    {% endif %}
+  </div>
+{% endblock %}

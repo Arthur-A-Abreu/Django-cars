@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+  <link rel="stylesheet" href="{% static 'detail.css' %}">
+  
+  <div class="car-card">
+      <img src="{{ object.photo.url }}" alt="{{ object.model }} - {{ object.brand }}">
+      <h2>{{ object.brand }} {{ object.model }}</h2>
+      <p><strong>Factory Year:</strong> {{ object.factory_year }}</p>
+      <p><strong>Model Year:</strong> {{ object.model_year }}</p>
+      <p><strong>Plate:</strong> {{ object.plate }}</p>
+      <p><strong>Value:</strong> R$ {{ object.value }}</p>
+      
+      <p><strong>Info:</strong>{{ object.bio }}</p>
+      
+  </div>
+  {% if user.is_authenticated %}
+    <div class="buttons-container">
+      <a href="{% url 'car_update' pk=object.pk %}" class="btn btn-primary">Edit</a>
+      <a href="{% url 'car_delete' pk=object.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+  {% endif %}
+{% endblock %}
