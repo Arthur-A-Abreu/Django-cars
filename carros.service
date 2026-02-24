@@ -1,0 +1,12 @@
+[Unit]
+Description=uWSGI instance to serve carros
+After=network.target
+
+[Service]
+User=root
+Group=root
+WorkingDirectory=/var/www/carros
+ExecStart=/var/www/carros/venv/bin/uwsgi --ini /var/www/carros/carros_uwsgi.ini
+
+[Install]
+WantedBy=multi-user.target
