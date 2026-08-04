@@ -14,7 +14,7 @@ A complete car marketplace built with **Django**, where users can browse vehicle
 ![Details](./screenshots/detail_car.png)
 
 ### Register User
-![Edit](./screenshots/resgister_user.png)
+![Edit](./screenshots/register_user.png)
 
 ---
 
@@ -54,7 +54,6 @@ A complete car marketplace built with **Django**, where users can browse vehicle
 - SQLite
 - AWS S3
 - Pillow
-- Bootstrap (if used)
 
 ---
 
@@ -125,18 +124,6 @@ Start the server
 ```bash
 python manage.py runserver
 ```
-
----
-
-## 📌 Future Improvements
-
-- Favorite cars
-- Contact seller
-- Pagination
-- Responsive improvements
-- Price formatting
-- REST API
-- Docker deployment
 
 ---
 
