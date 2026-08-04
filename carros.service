@@ -1,12 +1,12 @@
 [Unit]
-Description=uWSGI instance to serve carros
+Description=uWSGI instance to serve cars
 After=network.target
 
 [Service]
 User=root
 Group=root
-WorkingDirectory=/var/www/carros
-ExecStart=/var/www/carros/venv/bin/uwsgi --ini /var/www/carros/carros_uwsgi.ini
+WorkingDirectory=/var/www/Django-cars
+ExecStart=/var/www/Django-cars/venv/bin/uwsgi --ini /var/www/Django-cars/cars_uwsgi.ini
 
 [Install]
 WantedBy=multi-user.target
